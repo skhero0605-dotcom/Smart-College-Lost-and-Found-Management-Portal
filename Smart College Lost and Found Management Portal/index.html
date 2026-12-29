@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusFind | Lost & Found</title>
+<style>
+:root{--navy:#142744;--blue:#2867b2;--teal:#16a6a1;--bg:#f3f6fb;--ink:#23334d;--muted:#6c7b91;--line:#dfe7f1}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#142744,#2867b2);color:#fff;padding:28px 18px}
+.top{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.brand{font-size:25px;font-weight:800;letter-spacing:.3px}.brand span{color:#75e1d7}
+header p{margin:8px 0 0;color:#dceaff}
+.container{max-width:1100px;margin:24px auto;padding:0 16px}
+.hero{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;box-shadow:0 8px 25px #1c36500b}
+.hero h1{margin:0 0 8px;font-size:25px}.hero p{margin:0;color:var(--muted);line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px}
+.stat strong{display:block;font-size:26px;color:var(--blue)}.stat span{font-size:13px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:330px 1fr;gap:18px;align-items:start}
+h2{font-size:18px;margin:0 0 14px;color:var(--navy)}
+label{display:block;font-size:13px;font-weight:700;margin:11px 0 6px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cdd8e6;border-radius:8px;font:14px Arial;background:#fff;color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+button{border:0;border-radius:8px;background:var(--blue);color:#fff;padding:11px 15px;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(.93)}button.secondary{background:#64758d}button.outline{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+.full{width:100%;margin-top:14px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:13px}
+.toolbar input{flex:1;min-width:160px}.toolbar select{width:auto;min-width:130px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.item{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px;box-shadow:0 5px 16px #1c365008}
+.itemtop{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.tag{font-size:11px;font-weight:800;border-radius:30px;padding:6px 9px;background:#e8f2ff;color:#245b9b}
+.tag.found{background:#e4f7ef;color:#14764d}.tag.lost{background:#fff0e9;color:#b24e2c}
+.item h3{margin:12px 0 6px;font-size:17px}.item p{margin:5px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.item .desc{color:var(--ink);margin:9px 0}
+.status{font-size:12px;color:#14764d;font-weight:700}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px;background:#fff;border:1px dashed #c8d4e3;border-radius:12px}
+.small{font-size:12px;color:var(--muted);line-height:1.5}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">Campus<span>Find</span></div><p>Lost something? Found something? Help reunite it.</p></div><div>WEB ESSENTIALS MICRO PROJECT</div></div></header>
+<main class="container">
+<section class="hero">
+ <div><h1>College Lost & Found Portal</h1><p>A simple campus platform to report missing belongings, share found items and track claims.</p></div>
+ <button onclick="document.getElementById('itemName').focus()">+ Report an Item</button>
+</section>
+<section class="stats">
+ <div class="stat"><strong id="totalCount">0</strong><span>Total Reports</span></div>
+ <div class="stat"><strong id="lostCount">0</strong><span>Lost Items</span></div>
+ <div class="stat"><strong id="foundCount">0</strong><span>Found Items</span></div>
+</section>
+<div class="layout">
+ <section class="panel">
+  <h2>Submit a Report</h2>
+  <form id="reportForm">
+   <label for="reportType">Report type</label>
+   <select id="reportType" required><option value="Lost">I lost an item</option><option value="Found">I found an item</option></select>
+   <label for="itemName">Item name</label><input id="itemName" placeholder="e.g. Blue water bottle" required maxlength="60">
+   <label for="category">Category</label>
+   <select id="category"><option>Electronics</option><option>Books & Notes</option><option>ID Cards</option><option>Bags & Accessories</option><option>Clothing</option><option>Other</option></select>
+   <label for="location">Last seen / Found location</label><input id="location" placeholder="e.g. Library, Block A" required maxlength="80">
+   <label for="itemDate">Date</label><input id="itemDate" type="date" required>
+   <label for="description">Description</label><textarea id="description" placeholder="Colour, brand or other identifying details..." maxlength="300"></textarea>
+   <label for="contact">Contact detail</label><input id="contact" placeholder="College email or phone (optional)" maxlength="80">
+   <button class="full" type="submit">Publish Report</button>
+  </form>
+  <p class="small">Demo note: reports are saved only in this browser using LocalStorage. Do not enter sensitive personal information.</p>
+ </section>
+ <section class="panel">
+  <h2>Browse Reports</h2>
+  <div class="toolbar">
+   <input id="search" placeholder="Search item, category or location...">
+   <select id="filter"><option value="All">All reports</option><option value="Lost">Lost only</option><option value="Found">Found only</option><option value="Open">Open claims</option><option value="Claimed">Claimed items</option></select>
+  </div>
+  <div class="cards" id="items"></div>
+ </section>
+</div>
+</main>
+<footer>CampusFind • Smart College Lost and Found Management Portal</footer>
+<script>
+const KEY="campusFindReports";
+let reports=JSON.parse(localStorage.getItem(KEY)||"[]");
+const $=id=>document.getElementById(id);
+$("itemDate").value=new Date().toISOString().slice(0,10);
+
+function save(){localStorage.setItem(KEY,JSON.stringify(reports));}
+function escapeText(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+
+$("reportForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const report={
+  id:Date.now(),type:$("reportType").value,name:$("itemName").value.trim(),
+  category:$("category").value,location:$("location").value.trim(),
+  date:$("itemDate").value,description:$("description").value.trim(),
+  contact:$("contact").value.trim(),claimed:false
+ };
+ if(!report.name||!report.location||!report.date){alert("Please complete all required fields.");return;}
+ reports.unshift(report);save();e.target.reset();
+ $("itemDate").value=new Date().toISOString().slice(0,10);
+ render();alert("Your report has been published.");
+});
+
+$("search").addEventListener("input",render);
+$("filter").addEventListener("change",render);
+
+function toggleClaim(id){
+ const report=reports.find(r=>r.id===id);
+ if(!report)return;
+ report.claimed=!report.claimed;save();render();
+}
+function deleteReport(id){
+ if(!confirm("Delete this report?"))return;
+ reports=reports.filter(r=>r.id!==id);save();render();
+}
+function render(){
+ const term=$("search").value.toLowerCase();
+ const filter=$("filter").value;
+ const visible=reports.filter(r=>{
+  const matches=[r.name,r.category,r.location,r.description].join(" ").toLowerCase().includes(term);
+  const typeMatch=filter==="All"||filter==="Open"||filter==="Claimed"||r.type===filter;
+  const claimMatch=filter==="Open"?!r.claimed:filter==="Claimed"?r.claimed:true;
+  return matches&&typeMatch&&claimMatch;
+ });
+ $("totalCount").textContent=reports.length;
+ $("lostCount").textContent=reports.filter(r=>r.type==="Lost").length;
+ $("foundCount").textContent=reports.filter(r=>r.type==="Found").length;
+ const host=$("items");host.innerHTML="";
+ if(!visible.length){host.innerHTML='<div class="empty">No reports found. Try another search or publish a new report.</div>';return;}
+ visible.forEach(r=>{
+  const article=document.createElement("article");article.className="item";
+  article.innerHTML=`
+   <div class="itemtop"><span class="tag ${r.type.toLowerCase()}">${escapeText(r.type)}</span><span class="small">${escapeText(r.date)}</span></div>
+   <h3>${escapeText(r.name)}</h3>
+   <p><b>Category:</b> ${escapeText(r.category)}</p>
+   <p><b>Location:</b> ${escapeText(r.location)}</p>
+   <p class="desc">${escapeText(r.description||"No extra description provided.")}</p>
+   <p><b>Contact:</b> ${escapeText(r.contact||"Not provided")}</p>
+   <p class="status">${r.claimed?"Claim status: Closed / Claimed":"Claim status: Open"}</p>
+   <button class="outline" data-action="claim" data-id="${r.id}">${r.claimed?"Reopen":"Mark Claimed"}</button>
+   <button class="secondary" data-action="delete" data-id="${r.id}">Delete</button>`;
+  host.appendChild(article);
+ });
+}
+$("items").addEventListener("click",e=>{
+ const btn=e.target.closest("button[data-action]");if(!btn)return;
+ const id=Number(btn.dataset.id);
+ if(btn.dataset.action==="claim")toggleClaim(id);
+ if(btn.dataset.action==="delete")deleteReport(id);
+});
+render();
+</script>
+</body>
+</html>
